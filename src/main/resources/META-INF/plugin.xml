@@ -1,0 +1,80 @@
+<!-- Plugin Configuration File: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <!-- Unique identifier of the plugin -->
+    <id>com.dartify.plugin</id>
+
+    <!-- Public plugin name displayed in IDE and marketplace -->
+    <name>Dartify - JSON to Dart Model Generator</name>
+
+    <!-- Vendor information (required for marketplace) -->
+    <vendor email="imdheeraj@example.com" url="https://github.com/yourusername/dartify-plugin">Dartify Development</vendor>
+
+    <!-- Marketplace description (minimum 40 chars, HTML formatted) -->
+    <description><![CDATA[
+<p><strong>Stop manually writing Dart model classes.</strong> Dartify automates the tedious process of converting JSON responses into production-ready Dart models with null-safety, serialization, and proper naming conventions.</p>
+
+<h3>The Problem</h3>
+<p>Flutter developers spend hours manually translating JSON API responses into Dart classes, writing repetitive fromJson/toJson methods, and handling nullable fields. One mistake leads to runtime crashes.</p>
+
+<h3>What Dartify Does</h3>
+<p>Paste any JSON → Get a complete, type-safe Dart model in seconds. Dartify analyzes your JSON structure and generates classes with proper types, null-safety annotations, serialization methods, and Dart naming conventions automatically applied.</p>
+
+<h3>Key Features</h3>
+<ul>
+  <li><strong>Smart Type Inference:</strong> Automatically detects String, int, double, bool, and nested types</li>
+  <li><strong>Null-Safety First:</strong> Toggle null-safety to mark all fields nullable or let Dartify detect from JSON</li>
+  <li><strong>Complete Serialization:</strong> Generates both fromJson() factory and toJson() methods out of the box</li>
+  <li><strong>Nested Objects & Lists:</strong> Handles complex JSON with nested objects and arrays seamlessly</li>
+  <li><strong>Dart Conventions:</strong> Converts field names to camelCase, classes to PascalCase, files to snake_case</li>
+  <li><strong>Flexible Workflow:</strong> Copy to clipboard or save directly to your project with directory selection</li>
+</ul>
+
+<h3>Perfect For</h3>
+<ul>
+  <li>Flutter developers working with REST APIs</li>
+  <li>Teams consuming JSON from Firebase, GraphQL, or third-party services</li>
+  <li>Developers migrating to null-safety</li>
+  <li>Anyone tired of writing boilerplate model code</li>
+</ul>
+
+<h3>Quick Start</h3>
+<ol>
+  <li>Open <strong>Tools → Dartify → Generate Dart Model</strong></li>
+  <li>Paste your JSON (from API response, Postman, etc.)</li>
+  <li>Enter a model name: <code>User</code>, <code>Product</code>, <code>ApiResponse</code></li>
+  <li>Toggle null-safety based on your needs</li>
+  <li>Click <strong>Generate</strong> — done!</li>
+</ol>
+
+<p><em>Saves hours on every project. Used by Flutter developers building mobile apps in Android Studio.</em></p>
+    ]]></description>
+
+    <!-- Product and plugin compatibility requirements -->
+    <!-- Depends on Kotlin and Android support (com.intellij.modules.androidstudio requires Android Studio) -->
+    <depends>com.intellij.modules.platform</depends>
+    <depends>org.jetbrains.kotlin</depends>
+    <depends>com.intellij.modules.androidstudio</depends>
+
+    <!-- Extensions and actions -->
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Notification group for Dartify notifications -->
+        <notificationGroup id="Dartify Notifications"
+                          displayType="BALLOON"
+                          isLogByDefault="true"/>
+    </extensions>
+
+    <!-- Actions: Define plugin actions and menu groups -->
+    <actions>
+        <!-- Dartify menu group under Tools -->
+        <group id="Dartify.ToolsMenu" text="Dartify" description="Dartify plugin actions">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+
+            <!-- Generate Dart Model action -->
+            <action id="Dartify.GenerateDartModel"
+                    class="com.dartify.plugin.actions.GenerateDartModelAction"
+                    text="Generate Dart Model"
+                    description="Generate Dart model class from JSON">
+            </action>
+        </group>
+    </actions>
+</idea-plugin>
